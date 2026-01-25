@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  
+  /* Custom colors for health app */
+  --color-primary: #0891b2;
+  --color-primary-dark: #0e7490;
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+  --color-info: #3b82f6;
+}
+
+/* Custom utility classes */
+.risk-low {
+  @apply bg-green-100 text-green-800 border-green-300;
+}
+
+.risk-medium {
+  @apply bg-yellow-100 text-yellow-800 border-yellow-300;
+}
+
+.risk-high {
+  @apply bg-red-100 text-red-800 border-red-300;
+}
