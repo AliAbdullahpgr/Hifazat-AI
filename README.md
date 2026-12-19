@@ -1,4 +1,6 @@
-# HealthTrack - AI-Powered Health Record Management System
+# Hifazat AI
+
+The app itself is called HealthTrack.
 
 A modern, full-stack web application for securely storing health records and receiving AI-powered risk assessments for diabetes, hypertension, and other lifestyle-related diseases.
 
