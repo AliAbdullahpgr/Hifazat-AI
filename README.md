@@ -1,239 +1,218 @@
+<div align="center">
+
 # Hifazat AI
 
-The app itself is called HealthTrack.
+[![Next.js](https://img.shields.io/badge/Next.js-15-000000?style=flat-square&logo=next.js&logoColor=white)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Prisma](https://img.shields.io/badge/Prisma-6-2D3748?style=flat-square&logo=prisma&logoColor=white)](https://www.prisma.io/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+[![tRPC](https://img.shields.io/badge/tRPC-11-2596BE?style=flat-square&logo=trpc&logoColor=white)](https://trpc.io/)
+[![Gemini](https://img.shields.io/badge/Google_Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white)](https://ai.google.dev/)
+[![GitHub stars](https://img.shields.io/github/stars/AliAbdullahpgr/Hifazat-AI?style=flat-square&logo=github)](https://github.com/AliAbdullahpgr/Hifazat-AI/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/AliAbdullahpgr/Hifazat-AI?style=flat-square&logo=github)](https://github.com/AliAbdullahpgr/Hifazat-AI/network/members)
 
-A modern, full-stack web application for securely storing health records and receiving AI-powered risk assessments for diabetes, hypertension, and other lifestyle-related diseases.
+<br/>
 
-## 🎯 Overview
+**Health records with AI risk checks for diabetes and hypertension**
 
-HealthTrack is a comprehensive health management platform that enables users to:
-- **Record Health Data**: Track vital signs, blood sugar metrics, body measurements, lipid profiles, and lifestyle factors
-- **AI-Powered Risk Analysis**: Get intelligent risk assessments using Google's Generative AI
-- **Secure Authentication**: Sign up/sign in with NextAuth.js integration
-- **Comprehensive Dashboard**: View all health records and AI-generated insights in one place
-- **Detailed Health Insights**: Receive personalized recommendations and health warnings
+The web app is branded HealthTrack. It stores personal health measurements and turns the latest record into diabetes, hypertension, and overall risk scores.
 
-## 🏗️ Technology Stack
+<br/>
 
-Built with the modern [T3 Stack](https://create.t3.gg/):
+[Overview](#overview) &nbsp;•&nbsp; [Screenshots](#screenshots) &nbsp;•&nbsp; [Features](#features) &nbsp;•&nbsp; [Requirements](#requirements) &nbsp;•&nbsp; [Quick Start](#quick-start) &nbsp;•&nbsp; [Repository Layout](#repository-layout) &nbsp;•&nbsp; [Contributing](#contributing)
 
-- **Frontend**: [Next.js 15](https://nextjs.org) - React framework with App Router
-- **Styling**: [Tailwind CSS 4](https://tailwindcss.com) - Utility-first CSS
-- **Backend**: [tRPC 11](https://trpc.io) - Type-safe API layer
-- **Database**: [PostgreSQL](https://www.postgresql.org) with [Neon](https://neon.tech)
-- **ORM**: [Prisma 6](https://prisma.io) - Database client and migrations
-- **Authentication**: [NextAuth.js v5 Beta](https://next-auth.js.org) - Secure auth with JWT
-- **AI Integration**: [Google Generative AI](https://ai.google.dev) - LLM for health analysis
-- **Data Validation**: [Zod](https://zod.dev) - TypeScript-first schema validation
-- **State Management**: [TanStack Query](https://tanstack.com/query) - Server state management
-- **Real-time**: [WebSocket support](https://nodejs.org/en/docs/guides/nodejs-websockets) for live updates
+</div>
 
-## 📂 Project Structure
+---
 
-```
-src/
-├── app/                          # Next.js App Router pages
-│   ├── layout.tsx               # Root layout with Navbar
-│   ├── page.tsx                 # Landing page
-│   ├── dashboard/               # Dashboard page
-│   ├── records/                 # Health records management
-│   │   ├── page.tsx             # Records list
-│   │   ├── new/                 # Create new record
-│   │   └── [id]/                # Record details
-│   ├── analysis/                # Analysis and insights
-│   ├── auth/                    # Authentication pages
-│   │   ├── signin/
-│   │   └── signup/
-│   └── api/                     # API routes
-│       ├── auth/[...nextauth]/  # NextAuth API
-│       └── trpc/[trpc]/         # tRPC API endpoints
-├── server/
-│   ├── db.ts                    # Database client configuration
-│   ├── auth/                    # Authentication configuration
-│   │   ├── config.ts            # NextAuth options
-│   │   └── index.ts             # Auth exports
-│   ├── api/
-│   │   ├── root.ts              # Root tRPC router
-│   │   ├── trpc.ts              # tRPC context & middleware
-│   │   └── routers/
-│   │       ├── user.ts          # User procedures
-│   │       ├── healthRecord.ts  # Health record CRUD
-│   │       └── riskAnalysis.ts  # AI analysis procedures
-│   └── services/
-│       └── geminiAnalysis.ts    # Google Generative AI service
-├── lib/
-│   └── validations.ts           # Zod schemas and utilities
-├── trpc/
-│   ├── react.tsx                # React hooks for tRPC
-│   ├── server.ts                # Server-side tRPC setup
-│   └── query-client.ts          # React Query client config
-└── styles/
-    └── globals.css              # Global styles
-```
+## Overview
 
-## 📋 Database Schema
+Hifazat AI is a full-stack health records app. After signing in, a user can log vitals, blood sugar, body measurements, lipids, and lifestyle factors, then request an AI risk assessment for that record.
 
-### Core Tables
+The product covers three day-to-day flows:
 
-**User** - Authentication and user profile
-- Email, name, profile image
-- Date of birth, gender
-- Timestamps for creation/updates
+- **Capture**: create and review dated health records with clinical range checks
+- **Review**: scan history, BMI, and the latest risk scores from the dashboard
+- **Assess**: send the newest record to Google Gemini and keep the summary, warnings, and recommendations with the record
 
-**HealthRecord** - Comprehensive health data
-- **Vital Signs**: Blood pressure (systolic/diastolic), heart rate
-- **Blood Sugar**: Fasting glucose, random glucose, HbA1c
-- **Body Metrics**: Weight, height, BMI, waist circumference
-- **Lipid Profile**: Total, LDL, HDL cholesterol, triglycerides
-- **Lifestyle**: Smoking status, alcohol consumption, physical activity
-- **Metadata**: Record date, notes, timestamps
+HealthTrack is the name shown in the interface. Hifazat AI is the repository and project name.
 
-**RiskAnalysis** - AI-generated health insights
-- Risk scores for diabetes, hypertension, overall risk (0-100 scale)
-- AI-generated summary, recommendations, and warnings
-- Model information and raw response storage
-- Linked to specific health records
+## Screenshots
 
-**NextAuth Tables** - Authentication state
-- Account, Session, VerificationToken
+<div align="center">
 
-## 🚀 Getting Started
+| Landing | Sign in |
+| ------- | ------- |
+| ![Landing page](docs/screenshots/landing.png) | ![Sign in](docs/screenshots/signin.png) |
+| Sign up | Dashboard |
+| ![Sign up](docs/screenshots/signup.png) | ![Dashboard](docs/screenshots/dashboard.png) |
+| Health records | New health record |
+| ![Health records](docs/screenshots/records.png) | ![New health record](docs/screenshots/record-new.png) |
+| Record detail and risk scores | AI risk analysis |
+| ![Record detail](docs/screenshots/record-detail.png) | ![AI risk analysis](docs/screenshots/analysis.png) |
 
-### Prerequisites
-- Node.js 18+ and npm/pnpm
-- PostgreSQL database (Neon recommended)
-- Google API key for Generative AI
+</div>
 
-### Installation
+## Features
+
+### Health records
+
+- **Dated entries** for blood pressure, heart rate, glucose, HbA1c, weight, height, BMI, waist circumference, and lipids
+- **Lifestyle fields** for smoking status, alcohol use, and physical activity
+- **Automatic BMI** calculated from weight and height when a record is saved
+- **Record history** with blood pressure, glucose, BMI, and the latest risk score
+- **Record detail** view with vitals, labs, lifestyle, notes, and any saved analysis
+
+### AI risk checks
+
+- **Gemini analysis** of the selected record against diabetes and hypertension signals
+- **Risk scores** from 0 to 100 for diabetes, hypertension, and overall risk
+- **Written output** with a summary, warnings, and practical recommendations
+- **Analysis history** so later checks can be compared with earlier ones
+- **Dashboard snapshot** of the latest scores, warnings, and next actions
+
+### Accounts and data
+
+- **Email and password** sign-up and sign-in with hashed passwords
+- **Protected pages** for the dashboard, records, and analysis views
+- **Per-user data** so records and analyses stay attached to the signed-in account
+- **Type-safe API** with tRPC procedures and Zod validation on the server
+
+## Requirements
+
+| | Local development |
+| --- | --- |
+| **Runtime** | Node.js 18 or newer |
+| **Package manager** | npm |
+| **Database** | PostgreSQL 14+ (local or hosted, including Neon) |
+| **AI** | Google Gemini API key |
+| **Auth secret** | Random string for NextAuth (`AUTH_SECRET`) |
+
+### Stack
+
+- **Frontend**: Next.js 15 App Router, React 19, Tailwind CSS 4
+- **API**: tRPC 11 with TanStack Query
+- **Database**: PostgreSQL with Prisma 6
+- **Auth**: NextAuth.js credentials provider and JWT sessions
+- **AI**: Google Generative AI (`gemini-1.5-flash`)
+- **Validation**: Zod schemas for sign-up, profile updates, and health records
+
+## Quick Start
 
 1. **Clone the repository**
+
    ```bash
-   git clone <repository-url>
-   cd dip_project
+   git clone https://github.com/AliAbdullahpgr/Hifazat-AI.git
+   cd Hifazat-AI
    ```
 
 2. **Install dependencies**
+
    ```bash
    npm install
    ```
 
-3. **Set up environment variables**
+3. **Set environment variables**
+
    ```bash
-   cp .env.example .env.local
-   ```
-   
-   Configure the following in `.env.local`:
-   ```
-   # Database
-   DATABASE_URL=postgresql://user:password@host/dbname
-   DIRECT_URL=postgresql://user:password@host/dbname
-   
-   # NextAuth
-   NEXTAUTH_URL=http://localhost:3000
-   NEXTAUTH_SECRET=your-secret-key
-   
-   # Google Generative AI
-   GOOGLE_API_KEY=your-google-api-key
+   cp .env.example .env
    ```
 
-4. **Setup database**
+   Fill in `.env`:
+
+   ```bash
+   DATABASE_URL="postgresql://USER:PASSWORD@HOST:5432/hifazat"
+   DIRECT_URL="postgresql://USER:PASSWORD@HOST:5432/hifazat"
+   AUTH_SECRET="replace-with-a-long-random-string"
+   GEMINI_API_KEY="your-gemini-api-key"
+   ```
+
+   Generate a secret with `openssl rand -base64 32`. `DIRECT_URL` can match `DATABASE_URL` for a local Postgres instance. Hosted providers such as Neon often use a pooled URL for `DATABASE_URL` and a direct URL for `DIRECT_URL`.
+
+4. **Create the database tables**
+
    ```bash
    npm run db:push
    ```
 
-5. **Generate Prisma Client**
-   ```bash
-   npm run db:generate
-   ```
+5. **Start the development server**
 
-6. **Start development server**
    ```bash
    npm run dev
    ```
 
-   Visit [http://localhost:3000](http://localhost:3000)
+   Open [http://localhost:3000](http://localhost:3000), create an account, add a health record, and run an analysis from the AI Analysis page.
 
-## 📜 Available Scripts
+### Useful scripts
 
-- `npm run dev` - Start development server with Turbopack
-- `npm run build` - Build for production
-- `npm start` - Start production server
-- `npm run db:generate` - Generate Prisma migrations
-- `npm run db:push` - Push schema to database
-- `npm run db:studio` - Open Prisma Studio
-- `npm run typecheck` - Run TypeScript type checking
-- `npm run preview` - Build and preview production build
+| Script | Purpose |
+| --- | --- |
+| `npm run dev` | Start the Next.js development server |
+| `npm run build` | Create a production build |
+| `npm start` | Serve the production build |
+| `npm run typecheck` | Run the TypeScript checker |
+| `npm run db:push` | Push the Prisma schema to the database |
+| `npm run db:studio` | Open Prisma Studio |
 
-## 🔐 Authentication Flow
+## Repository Layout
 
-1. **Sign Up**: Users register with email and password
-2. **NextAuth.js**: Manages sessions and JWT tokens
-3. **Protected Routes**: Dashboard and records require authentication
-4. **Password Security**: Passwords hashed with bcryptjs
-5. **Session Management**: Automatic session handling via middleware
+```text
+Hifazat-AI/
+├── docs/
+│   └── screenshots/          # README screenshots of the running app
+├── prisma/
+│   └── schema.prisma         # Users, auth tables, health records, risk analyses
+├── public/                   # Static assets
+├── src/
+│   ├── app/                  # App Router pages, auth screens, and API routes
+│   │   ├── analysis/         # AI risk analysis view
+│   │   ├── auth/             # Sign-in and sign-up pages
+│   │   ├── dashboard/        # Signed-in overview
+│   │   ├── records/          # Record list, create form, and detail view
+│   │   └── api/              # NextAuth and tRPC HTTP handlers
+│   ├── lib/                  # Zod schemas and BMI helper
+│   ├── server/
+│   │   ├── api/              # tRPC routers for users, records, and analysis
+│   │   ├── auth/             # NextAuth configuration
+│   │   ├── db.ts             # Prisma client
+│   │   └── services/         # Gemini risk analysis
+│   ├── styles/               # Global CSS
+│   ├── trpc/                 # Client and server tRPC setup
+│   └── env.js                # Environment variable schema
+├── .env.example              # Required environment variables
+├── next.config.js
+├── package.json
+└── tsconfig.json
+```
 
-## 🤖 AI Health Analysis
+## Core Components
 
-The application integrates Google's Generative AI to:
-- Analyze health metrics against clinical guidelines
-- Generate risk scores for chronic diseases
-- Provide personalized health recommendations
-- Identify potential health warnings
-- Explain findings in user-friendly language
+- `src/app/page.tsx` - public landing page
+- `src/app/auth/` - sign-in and sign-up screens
+- `src/app/dashboard/` - record counts, latest scores, and shortcuts
+- `src/app/records/` - health record list, create form, and detail page
+- `src/app/analysis/` - run a new Gemini check and review analysis history
+- `src/server/api/routers/healthRecord.ts` - create, list, update, and delete records
+- `src/server/api/routers/riskAnalysis.ts` - run analysis and read saved results
+- `src/server/services/geminiAnalysis.ts` - prompt, parse, and clamp Gemini risk output
+- `src/server/auth/config.ts` - credentials login and session mapping
+- `prisma/schema.prisma` - `User`, `HealthRecord`, `RiskAnalysis`, and NextAuth models
+- `src/lib/validations.ts` - clinical ranges and BMI calculation
 
-API calls are handled through the `geminiAnalysis` service with:
-- Error handling and validation
-- Structured response processing
-- Caching for performance optimization
+## Contributing
 
-## 📊 Key Features
+Contributions are welcome.
 
-- **Multi-metric Health Tracking**: Track 25+ health parameters
-- **Real-time BMI Calculation**: Automatic BMI computation
-- **AI Risk Assessment**: Machine learning-powered health insights
-- **Secure Data Storage**: Database-backed persistence
-- **Type-Safe API**: Full TypeScript support end-to-end
-- **Responsive Design**: Mobile-friendly interface with Tailwind CSS
-- **User Dashboard**: Overview of all health data and trends
-- **Record History**: Complete audit trail of health records
+You can help by:
 
-## 🔒 Security Features
+- reporting bugs with reproduction steps and screenshots
+- improving record forms, validation, or analysis output
+- tightening auth, data access, or error handling
+- clarifying setup docs for local Postgres or hosted databases
+- sending pull requests for focused, tested changes
 
-- **Password Hashing**: bcryptjs for secure password storage
-- **JWT Authentication**: Secure session management
-- **Database Cascades**: Automatic cleanup on user deletion
-- **Environment Variables**: Sensitive config management
-- **Type Safety**: TypeScript prevents common vulnerabilities
-- **tRPC Validation**: Server-side validation with Zod
+If you are making a larger change, open an issue first so the direction stays aligned with the project.
 
-## 🌐 Deployment
+## License
 
-The application is optimized for deployment on:
-- **Vercel**: Recommended for Next.js apps
-- **Netlify**: Alternative hosting platform
-- **Docker**: Containerized deployment option
-
-Follow [deployment guides](https://create.t3.gg/en/deployment) for detailed instructions.
-
-## 📚 Learning Resources
-
-- [Next.js Documentation](https://nextjs.org/docs)
-- [tRPC Documentation](https://trpc.io/docs)
-- [Prisma Guide](https://www.prisma.io/docs)
-- [NextAuth.js Documentation](https://next-auth.js.org)
-- [Tailwind CSS](https://tailwindcss.com/docs)
-
-## 🤝 Contributing
-
-Contributions are welcome! Feel free to:
-- Report bugs and issues
-- Suggest new features
-- Submit pull requests
-
-## 📄 License
-
-This project is built using the [T3 Stack](https://create.t3.gg/) and follows the same licensing guidelines.
-
-## ✨ Built with T3 Stack
-
-This is a [T3 Stack](https://create.t3.gg/) project. Learn more about the technologies and best practices at [create.t3.gg](https://create.t3.gg/).
+This repository does not currently include a license file.
